@@ -1,120 +1,833 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- skill:chrome -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Chinonso Onuorah — developer, agentic development. Web3 products, mobile wallet apps, smart contracts and workflow automation. B.Sc. Computer Science (2:1)." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Chinonso Onuorah — Developer, Agentic Development" />
+<meta property="og:description" content="Web3 products, mobile wallet apps, smart contracts and workflow automation. B.Sc. Computer Science (2:1). Shipped: ClipLock, DropSieve, TiltLock." />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Chinonso Onuorah — Developer, Agentic Development" />
+<meta name="twitter:description" content="Web3 products, mobile wallet apps, smart contracts and workflow automation. Shipped: ClipLock, DropSieve, TiltLock." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' fill='%23c6f24e' text-anchor='middle'%3ECO%3C/text%3E%3C/svg%3E" />
+<title>Chinonso Onuorah — Developer, Agentic Development</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
-/* Credit line — bottom-right */
-.design-ui-credit {
-  position: fixed;
-  bottom: 12px;
-  right: 12px;
-  font: 11px/1 system-ui, sans-serif;
-  color: rgba(128,128,128,0.5);
-  pointer-events: none;
-  z-index: 2147483647;
-  transition: opacity 0.4s ease;
-  user-select: none;
-  letter-spacing: 0.02em;
-}
-
-/* Hide chrome on touch devices */
-@media (hover: none) {
-  .design-ui-credit { display: none; }
-}
-
-/* Print fixes */
-@media print {
-  * {
-    transition: none !important;
-    animation: none !important;
-    box-shadow: none !important;
+  :root{
+    --bg:#0a0a0b;
+    --bg-2:#101012;
+    --panel:#131315;
+    --panel-2:#17171a;
+    --ink:#f2f1ea;
+    --ink-2:#b8b7ae;
+    --ink-3:#7d7c74;
+    --line:#26262a;
+    --line-2:#34343a;
+    --accent:#c6f24e;
+    --accent-ink:#141a05;
+    --orange:#ff6b35;
+    --radius:18px;
+    --pad:clamp(20px,5vw,72px);
+    --max:1360px;
   }
-  body {
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   }
-  .design-ui-credit { display: none !important; }
-}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  /* subtle blueprint grid + grain */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(to right,rgba(242,241,234,.035) 1px,transparent 1px),
+      linear-gradient(to bottom,rgba(242,241,234,.035) 1px,transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 30%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 120% 70% at 50% 0%,#000 30%,transparent 100%);
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .wrap{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding-left:var(--pad);padding-right:var(--pad)}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+  .label{
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .label .tick{color:var(--accent)}
 
-</style>
-<script>
-(function () {
-    // Design-ui pages are single compositions, so the whole body is editable.
-    function markEditable() {
-        document.body.classList.add('artifact-editable');
-    }
+  /* ---------- nav ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,10,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;min-height:44px}
+  .brand-mark{
+    width:34px;height:34px;flex:0 0 34px;display:grid;place-items:center;
+    background:var(--accent);color:var(--accent-ink);border-radius:9px;
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:14px;letter-spacing:-.02em;
+  }
+  .brand-name{font-family:"Archivo",sans-serif;font-weight:800;font-size:16px;letter-spacing:-.01em;line-height:1.1}
+  .brand-role{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  nav.links{display:flex;gap:4px}
+  nav.links a{
+    text-decoration:none;font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);
+    padding:12px 14px;border-radius:8px;min-height:44px;display:inline-flex;align-items:center;
+    transition:color .15s,background .15s;
+  }
+  nav.links a:hover{color:var(--ink);background:var(--panel-2)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:15px;line-height:1;
+    padding:15px 22px;border-radius:999px;border:1px solid transparent;min-height:48px;
+    transition:transform .15s,background .15s,border-color .15s,color .15s;white-space:nowrap;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-accent{background:var(--accent);color:var(--accent-ink)}
+  .btn-accent:hover{background:#d4ff63}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+  .btn-ghost:hover{border-color:var(--ink-3);background:var(--panel)}
+  .btn-nav{padding:11px 18px;min-height:44px;font-size:14px}
+  .btn .arr{font-family:"JetBrains Mono",monospace;font-weight:700}
 
-    // Credit badge with idle-fade. Hover devices only.
-    function initChromeUI() {
-        if (!matchMedia('(hover: hover)').matches) return;
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(48px,8vw,104px);padding-bottom:clamp(40px,6vw,72px)}
+  .status{
+    display:inline-flex;align-items:center;gap:10px;
+    border:1px solid var(--line-2);border-radius:999px;padding:8px 16px 8px 12px;
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);
+    background:rgba(19,19,21,.7);
+  }
+  .status .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(198,242,78,.5);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(198,242,78,.45)}70%{box-shadow:0 0 0 9px rgba(198,242,78,0)}100%{box-shadow:0 0 0 0 rgba(198,242,78,0)}}
+  h1{
+    font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.035em;line-height:.94;
+    font-size:clamp(52px,10.5vw,148px);margin:28px 0 0;text-wrap:balance;
+  }
+  h1 .thin{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
+  @supports not (-webkit-text-stroke:1px black){h1 .thin{color:var(--ink-3)}}
+  h1 .accent{color:var(--accent)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.85fr);gap:clamp(32px,5vw,72px);margin-top:clamp(32px,5vw,56px);align-items:start}
+  .hero-lede{font-size:clamp(19px,2.2vw,24px);line-height:1.5;color:var(--ink-2);margin:0;max-width:34em}
+  .hero-lede strong{color:var(--ink);font-weight:600}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .hero-note{margin-top:20px;font-size:14px;color:var(--ink-3)}
+  .hero-note a{color:var(--ink-2);text-underline-offset:3px}
+  .hero-note a:hover{color:var(--accent)}
 
-        var credit = document.createElement('div');
-        credit.className = 'design-ui-credit';
-        credit.setAttribute('aria-hidden', 'true');
-        credit.innerHTML = '\u{1F49C} by ClickUp Brain';
-        document.body.appendChild(credit);
+  .spec{border:1px solid var(--line-2);border-radius:var(--radius);background:linear-gradient(180deg,var(--panel-2),var(--panel));overflow:hidden}
+  .spec-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .spec-head .dots{display:flex;gap:6px}
+  .spec-head .dots i{width:9px;height:9px;border-radius:50%;background:var(--line-2);display:block}
+  .spec-head .dots i:first-child{background:var(--accent)}
+  .spec dl{margin:0}
+  .spec .row{display:grid;grid-template-columns:118px 1fr;gap:16px;padding:15px 20px;border-bottom:1px solid var(--line)}
+  .spec .row:last-child{border-bottom:0}
+  .spec dt{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+  .spec dd{margin:0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+  .spec dd span{color:var(--ink-2)}
+  .spec a{text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .spec a:hover{color:var(--accent);border-color:var(--accent)}
 
-        var timer = null;
-        var fade = function (out) { credit.style.opacity = out ? '0' : ''; };
-        fade(true);
-        var show = function () {
-            fade(false);
-            clearTimeout(timer);
-            timer = setTimeout(function () { fade(true); }, 3000);
-        };
-        document.addEventListener('mousemove', show);
-        show();
-    }
+  /* ---------- marquee ---------- */
+  .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;background:var(--bg-2)}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .marquee span{
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;
+    padding:0 22px;white-space:nowrap;color:var(--ink-2);display:inline-flex;align-items:center;gap:44px;
+  }
+  .marquee span::after{content:"✦";color:var(--accent);font-size:12px}
 
-    function init() {
-        markEditable();
-        initChromeUI();
-    }
+  /* ---------- sections ---------- */
+  section{padding-top:clamp(64px,9vw,120px);scroll-margin-top:56px}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+  h2{
+    font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.03em;line-height:1.02;
+    font-size:clamp(36px,5.6vw,68px);margin:14px 0 0;text-wrap:balance;
+  }
+  .sec-sub{color:var(--ink-2);max-width:36em;margin:0;font-size:16.5px}
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
-})();
+  /* ---------- projects ---------- */
+  .projects{display:grid;gap:20px}
+  .project{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    background:var(--panel);overflow:hidden;
+    transition:border-color .2s;
+  }
+  .project:hover{border-color:var(--line-2)}
+  .project.flip .project-visual{order:2}
+  .project-visual{
+    position:relative;min-height:340px;display:grid;place-items:center;padding:clamp(24px,4vw,48px);
+    background:
+      radial-gradient(420px 300px at 70% 20%,rgba(198,242,78,.09),transparent 65%),
+      linear-gradient(160deg,#16161a,#0e0e10);
+    border-right:1px solid var(--line);
+  }
+  .project.flip .project-visual{border-right:0;border-left:1px solid var(--line)}
+  .project-visual .fig{
+    position:absolute;top:16px;left:20px;
+    font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);
+  }
+  .project-body{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column}
+  .project-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .p-index{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--accent)}
+  .p-tag{
+    font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--line-2);border-radius:999px;padding:5px 11px;color:var(--ink-2);
+  }
+  .p-tag.live{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+  h3{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:-.025em;font-size:clamp(34px,4.4vw,54px);line-height:1;margin:18px 0 0}
+  .p-one{font-size:clamp(17px,1.9vw,20px);color:var(--ink);font-weight:500;line-height:1.45;margin:14px 0 0}
+  .p-desc{color:var(--ink-2);margin:12px 0 0;font-size:16px}
+  .proof{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:9px}
+  .proof li{display:flex;gap:11px;font-size:15px;color:var(--ink-2);line-height:1.5}
+  .proof li::before{content:"▸";color:var(--accent);font-family:"JetBrains Mono",monospace;font-weight:700;flex:0 0 auto}
+  .proof strong{color:var(--ink);font-weight:600}
+  .stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .stack span{
+    font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:500;color:var(--ink-2);
+    background:var(--bg-2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;
+  }
+  .p-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:30px}
+  .p-links .btn{padding:13px 20px;min-height:46px;font-size:14.5px}
 
-</script>
-<!-- /skill:chrome -->
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Chinonso Onuorah, smart contract developer building secure systems on EVM chains with Solidity.">
-<title>Chinonso Onuorah | Smart Contract Developer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--void:oklch(10% .009 70);--raised:oklch(14% .009 70);--paper:oklch(95% .009 70);--muted:oklch(68% .012 70);--dim:oklch(48% .012 70);--line:oklch(24% .012 70);--ember:oklch(72% .17 42);--ice:oklch(83% .08 220);--ease:cubic-bezier(.16,1,.3,1)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--paper);background:var(--void);font-family:Manrope,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit}button,a{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--ember);outline-offset:5px}
-.noise{position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E")}
-.nav{position:absolute;inset:0 0 auto;z-index:10;height:84px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 clamp(20px,5vw,76px);border-bottom:1px solid oklch(95% .009 70/.14)}.mark{font:500 12px/1 "DM Mono",monospace;letter-spacing:.13em;text-decoration:none}.nav-center{font:400 10px/1 "DM Mono",monospace;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}.nav-link{justify-self:end;font:500 11px/1 "DM Mono",monospace;text-decoration:none;letter-spacing:.1em;text-transform:uppercase}.nav-link:after{content:"";display:block;height:1px;background:var(--paper);margin-top:7px;transform-origin:right;transition:transform 260ms var(--ease)}.nav-link:hover:after{transform:scaleX(.45)}
-.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;border-bottom:1px solid var(--line);background:var(--void)}.hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:contrast(1.05) brightness(.72);transform:scale(1.015);animation:settle 1.4s var(--ease) both}.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,oklch(10% .009 70/.3),oklch(10% .009 70/.08) 42%,oklch(10% .009 70/.92) 100%)}.hero-copy{position:relative;z-index:2;width:100%;padding:150px clamp(20px,5vw,76px) clamp(38px,7vh,72px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);align-items:end;gap:48px}.eyebrow{margin:0 0 18px;font:400 11px/1.3 "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}h1{max-width:970px;margin:0 0 26px -.045em;font-size:clamp(3.4rem,8.4vw,9rem);line-height:.88;letter-spacing:-.065em;font-weight:700;text-wrap:balance}h1 span{color:var(--void);-webkit-text-stroke:1.5px var(--paper)}.hero-lead{margin:0;max-width:58ch;color:var(--paper);font-size:clamp(1rem,1.4vw,1.22rem);line-height:1.65;letter-spacing:.01em}.hero-aside{justify-self:end;max-width:290px}.coordinate{display:flex;justify-content:space-between;gap:28px;padding:13px 0;border-top:1px solid oklch(95% .009 70/.28);font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}.coordinate span:first-child{color:var(--muted)}.scroll{margin-top:30px;display:inline-flex;align-items:center;gap:12px;color:var(--paper);text-decoration:none;font:500 10px/1 "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase}.scroll i{font-style:normal;color:var(--ember);animation:pulse 1.7s ease-in-out infinite}
-.section{border-bottom:1px solid var(--line)}.section-inner{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:clamp(88px,12vw,168px) 0}.section-head{display:grid;grid-template-columns:.65fr 1.35fr;gap:48px;align-items:start}.index{font:400 11px/1 "DM Mono",monospace;color:var(--ember);letter-spacing:.12em}h2{margin:0 0 28px;max-width:15ch;font-size:clamp(2.6rem,5.5vw,5.6rem);line-height:.98;letter-spacing:-.052em;font-weight:600;text-wrap:balance}.intro{max-width:62ch;margin:0;color:var(--muted);font-size:clamp(1.05rem,1.7vw,1.36rem);line-height:1.75;letter-spacing:.01em;text-wrap:pretty}.intro strong{color:var(--paper);font-weight:500}
-.capabilities{margin-top:clamp(72px,10vw,128px);border-top:1px solid var(--line)}.capability{display:grid;grid-template-columns:72px 1fr 1fr;gap:28px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line);transition:transform 280ms var(--ease)}.capability:hover{transform:translateX(8px)}.capability-num{font:400 10px/1 "DM Mono",monospace;color:var(--dim)}.capability h3{margin:0;font-size:clamp(1.25rem,2.1vw,2rem);font-weight:500;letter-spacing:-.03em}.capability p{margin:0;max-width:48ch;color:var(--muted);line-height:1.65}
-.manifesto{position:relative;overflow:hidden}.orbit-word{position:absolute;right:-2vw;top:5%;font-size:clamp(9rem,27vw,31rem);font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1px oklch(95% .009 70/.07);letter-spacing:-.08em;user-select:none}.manifesto-copy{position:relative;z-index:1;max-width:890px}.manifesto blockquote{margin:36px 0 0;font-size:clamp(2.15rem,5vw,5rem);line-height:1.08;letter-spacing:-.05em;font-weight:500;text-wrap:balance}.manifesto blockquote em{color:var(--ice);font-style:normal}
-.stack-layout,.github-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(48px,9vw,130px);align-items:start}.stack-list,.repo-list{border-top:1px solid var(--line)}.stack-row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;min-height:74px;border-bottom:1px solid var(--line)}.stack-row span:first-child{font-size:clamp(1.05rem,1.5vw,1.26rem)}.stack-row span:last-child{color:var(--dim);font:400 10px/1 "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
-.github-meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:40px}.github-stat{display:grid;gap:8px}.github-stat strong{font-size:clamp(2rem,4vw,4rem);line-height:1;letter-spacing:-.06em;font-weight:600}.github-stat span{font:400 10px/1.4 "DM Mono",monospace;color:var(--dim);letter-spacing:.1em;text-transform:uppercase}.repo{display:grid;grid-template-columns:1fr auto;gap:20px;padding:27px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:transform 280ms var(--ease)}.repo:hover{transform:translateX(8px)}.repo h3{margin:0 0 8px;font-size:clamp(1.15rem,2vw,1.65rem);font-weight:500;letter-spacing:-.03em}.repo p{margin:0;color:var(--muted);line-height:1.6}.repo-tag{align-self:start;color:var(--ember);font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase}.profile-link{display:inline-flex;gap:12px;align-items:center;margin-top:36px;color:var(--paper);font:500 11px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}.profile-link span{color:var(--ember);transition:transform 180ms var(--ease)}.profile-link:hover span{transform:translateX(5px)}
-.contact{min-height:78svh;display:grid;align-items:center;position:relative;overflow:hidden}.contact:before{content:"";position:absolute;width:420px;height:420px;border:1px solid var(--line);border-radius:50%;right:-180px;top:-160px;box-shadow:0 0 0 82px oklch(95% .009 70/.018),0 0 0 164px oklch(95% .009 70/.012)}.contact h2{max-width:11ch}.contact-actions{margin-top:52px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}.button{min-height:52px;display:inline-flex;align-items:center;justify-content:center;padding:0 24px;border:1px solid var(--paper);background:var(--paper);color:var(--void);text-decoration:none;font:500 11px/1 "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;transition:transform 160ms var(--ease),background-color 160ms,border-color 160ms;cursor:pointer}.button:hover{transform:scale(.96);background:var(--ember);border-color:var(--ember)}.button.secondary{color:var(--paper);background:transparent;border-color:var(--line)}.button.secondary:hover{background:var(--raised);border-color:var(--muted)}.button:disabled{opacity:.55;cursor:wait}.status{min-height:20px;color:var(--ice);font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.08em}footer{display:flex;justify-content:space-between;gap:24px;padding:26px clamp(20px,5vw,76px);color:var(--dim);font:400 10px/1.4 "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity 700ms var(--ease),transform 700ms var(--ease)}.reveal.visible{opacity:1;transform:translateY(0)}@keyframes settle{from{transform:scale(1.08);opacity:.35}to{transform:scale(1.015);opacity:1}}@keyframes pulse{50%{transform:translateY(5px);opacity:.5}}
-@media(max-width:760px){.nav{grid-template-columns:1fr auto;height:68px}.nav-center{display:none}.hero{min-height:920px}.hero-image{object-position:48% center}.hero-copy{grid-template-columns:1fr;gap:48px;padding-top:130px}h1{font-size:clamp(3.7rem,19vw,6.5rem)}.hero-aside{justify-self:stretch;max-width:none}.section-head,.stack-layout,.github-layout{grid-template-columns:1fr}.capability{grid-template-columns:42px 1fr;gap:18px}.capability p{grid-column:2}.manifesto blockquote{font-size:clamp(2.4rem,11vw,4rem)}.github-meta{gap:24px}.repo{grid-template-columns:1fr}.repo-tag{grid-row:1}footer{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  /* diagram: cliplock flow */
+  .flow{width:100%;max-width:460px;display:grid;gap:0}
+  .flow-step{
+    display:flex;align-items:center;gap:14px;background:rgba(19,19,21,.85);
+    border:1px solid var(--line-2);border-radius:14px;padding:14px 18px;
+  }
+  .flow-step .n{
+    flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;
+    border:1px solid var(--line-2);color:var(--ink-2);
+  }
+  .flow-step.key .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .flow-step b{font-family:"Archivo",sans-serif;font-size:15.5px;display:block;line-height:1.25}
+  .flow-step small{color:var(--ink-3);font-size:13px;line-height:1.4;display:block}
+  .flow-arrow{width:1px;height:22px;background:var(--line-2);margin-left:33px;position:relative}
+  .flow-arrow::after{content:"";position:absolute;bottom:-1px;left:-3.5px;border:4px solid transparent;border-top-color:var(--ink-3)}
+
+  /* diagram: phone */
+  .phone{
+    width:min(250px,72vw);border:1px solid var(--line-2);border-radius:34px;padding:14px;
+    background:#0c0c0e;box-shadow:0 30px 60px rgba(0,0,0,.5);
+  }
+  .phone-screen{border-radius:24px;background:linear-gradient(180deg,#17171b,#101013);padding:20px 16px 22px;min-height:400px;display:flex;flex-direction:column}
+  .phone .notch{width:74px;height:5px;border-radius:99px;background:var(--line-2);margin:0 auto 20px}
+  .phone .app{font-family:"Archivo",sans-serif;font-weight:900;font-size:21px;letter-spacing:-.02em}
+  .phone .app-sub{font-family:"JetBrains Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:3px}
+  .alert{
+    margin-top:22px;border:1px solid rgba(198,242,78,.4);background:rgba(198,242,78,.07);
+    border-radius:16px;padding:14px;
+  }
+  .alert .a-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .alert .a-title{font-weight:600;font-size:14px}
+  .alert .a-badge{font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.1em;color:var(--accent);border:1px solid rgba(198,242,78,.5);border-radius:99px;padding:3px 8px}
+  .alert p{margin:7px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.5}
+  .phone-row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink-2)}
+  .phone-row b{color:var(--ink);font-weight:600}
+  .phone-row .ok{color:var(--accent);font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700}
+  .phone-cta{margin-top:auto;background:var(--accent);color:var(--accent-ink);text-align:center;font-family:"Archivo",sans-serif;font-weight:800;font-size:14px;border-radius:12px;padding:13px}
+
+  /* diagram: circuit breaker */
+  .breaker{width:100%;max-width:420px;background:rgba(19,19,21,.85);border:1px solid var(--line-2);border-radius:20px;padding:26px}
+  .breaker .b-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .breaker .b-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:18px;letter-spacing:-.01em}
+  .breaker .b-state{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--orange);border:1px solid rgba(255,107,53,.55);border-radius:99px;padding:4px 10px}
+  .breaker .b-sub{color:var(--ink-3);font-size:13.5px;margin-top:6px;line-height:1.5}
+  .meter{margin-top:22px}
+  .meter-labels{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .meter-track{height:10px;border-radius:99px;background:var(--bg-2);border:1px solid var(--line);margin-top:8px;overflow:hidden}
+  .meter-fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent) 55%,var(--orange))}
+  .breaker .b-rows{margin-top:20px;display:grid;gap:0}
+  .breaker .b-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+  .breaker .b-row .lock{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--orange);letter-spacing:.08em}
+  .breaker .b-row .open{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+
+  /* also built */
+  .also{margin-top:20px;border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);background:var(--bg-2);padding:clamp(24px,4vw,40px)}
+  .also-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+  .also-item{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--panel)}
+  .also-item .idx{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--ink-3)}
+  .also-item .name{font-family:"Archivo",sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;margin-top:8px}
+  .also-note{color:var(--ink-3);font-size:14.5px;margin:20px 0 0}
+
+  /* ---------- services ---------- */
+  .services{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .service{
+    grid-column:span 2;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);padding:28px;display:flex;flex-direction:column;
+    transition:border-color .2s,transform .2s;
+  }
+  .service:hover{border-color:var(--line-2);transform:translateY(-3px)}
+  .service.wide{grid-column:span 3}
+  .service .s-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .service .s-num{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:var(--accent)}
+  .service .s-time{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:99px;padding:4px 10px;white-space:nowrap}
+  .service h3{font-size:25px;margin-top:20px;line-height:1.12}
+  .service p{color:var(--ink-2);font-size:15.5px;margin:12px 0 0}
+  .service ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+  .service li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-2);line-height:1.5}
+  .service li::before{content:"—";color:var(--accent);font-family:"JetBrains Mono",monospace;flex:0 0 auto}
+
+  /* ---------- process + stack ---------- */
+  .two-col{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:step}
+  .steps li{
+    display:grid;grid-template-columns:56px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);
+  }
+  .steps li:last-child{border-bottom:1px solid var(--line)}
+  .steps .num{
+    font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;color:var(--accent-ink);
+    background:var(--accent);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  }
+  .steps b{font-family:"Archivo",sans-serif;font-size:19px;font-weight:800;letter-spacing:-.01em;display:block}
+  .steps p{margin:5px 0 0;color:var(--ink-2);font-size:15.5px;max-width:38em}
+  .stack-groups{display:grid;gap:14px}
+  .stack-group{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:24px}
+  .stack-group .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .stack-group .chips span{
+    font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:500;
+    border:1px solid var(--line-2);border-radius:99px;padding:7px 13px;color:var(--ink);
+    background:var(--bg-2);
+  }
+
+  /* ---------- about ---------- */
+  .about{
+    border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);
+    background:linear-gradient(150deg,var(--panel-2),var(--panel) 55%);
+    padding:clamp(28px,5vw,56px);
+    display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,.6fr);gap:clamp(28px,5vw,64px);
+  }
+  .about p{color:var(--ink-2);font-size:clamp(16.5px,1.8vw,19px);line-height:1.65;margin:18px 0 0;max-width:40em}
+  .about p strong{color:var(--ink);font-weight:600}
+  .about p:first-of-type{margin-top:22px}
+  .cred{display:grid;gap:14px;align-content:start}
+  .cred-card{border:1px solid var(--line-2);border-radius:14px;padding:20px;background:rgba(10,10,11,.45)}
+  .cred-card .big{font-family:"Archivo",sans-serif;font-weight:900;font-size:30px;letter-spacing:-.02em;line-height:1.05;margin-top:8px}
+  .cred-card .small{color:var(--ink-2);font-size:14px;margin-top:6px;line-height:1.5}
+
+  /* ---------- contact ---------- */
+  .contact{padding-bottom:clamp(64px,9vw,110px)}
+  .contact-box{
+    position:relative;overflow:hidden;text-align:center;
+    border:1px solid var(--line-2);border-radius:calc(var(--radius) + 10px);
+    padding:clamp(48px,8vw,96px) clamp(22px,6vw,80px);
+    background:
+      radial-gradient(560px 320px at 50% -10%,rgba(198,242,78,.16),transparent 65%),
+      linear-gradient(180deg,var(--panel-2),var(--panel));
+  }
+  .contact-box h2{font-size:clamp(40px,7vw,84px);margin-top:18px}
+  .contact-box h2 .accent{color:var(--accent)}
+  .contact-box p{color:var(--ink-2);max-width:34em;margin:20px auto 0;font-size:17px}
+  .contact-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+  .contact-ctas .btn{padding:17px 28px;font-size:16px;min-height:54px}
+
+  footer{border-top:1px solid var(--line);background:var(--bg-2)}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;padding-top:28px;padding-bottom:34px}
+  .foot .f-left{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase}
+  .foot nav{display:flex;flex-wrap:wrap;gap:4px}
+  .foot nav a{
+    font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--ink-2);text-decoration:none;padding:12px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;
+  }
+  .foot nav a:hover{color:var(--accent)}
+
+  /* reveal: content is always visible; JS adds a gentle rise as sections
+     enter, but nothing depends on it to be seen */
+  .reveal{transition:transform .6s ease}
+  .reveal.rise{transform:translateY(14px)}
+  .reveal.rise.in{transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr}
+    .spec{max-width:640px}
+    .also-grid{grid-template-columns:repeat(2,1fr)}
+    .service,.service.wide{grid-column:span 3}
+    .two-col{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr}
+    .cred{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:860px){
+    .project{grid-template-columns:1fr}
+    .project.flip .project-visual{order:0}
+    .project-visual,.project.flip .project-visual{border-right:0;border-left:0;border-bottom:1px solid var(--line);min-height:0}
+    nav.links{display:none}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .brand-role{display:none}
+    .btn-nav{padding:11px 15px}
+    h1{font-size:clamp(46px,15vw,64px)}
+    h1 .thin{-webkit-text-stroke-width:1.4px}
+    .hero-ctas .btn{flex:1 1 auto;justify-content:center}
+    .spec .row{grid-template-columns:96px 1fr;gap:12px;padding:14px 16px}
+    .service,.service.wide{grid-column:span 6}
+    .also-grid{grid-template-columns:1fr 1fr;gap:10px}
+    .also-item{padding:16px}
+    .also-item .name{font-size:18px}
+    .cred{grid-template-columns:1fr}
+    .steps li{grid-template-columns:46px 1fr;gap:14px}
+    .p-links .btn{flex:1 1 auto;justify-content:center}
+    .contact-ctas .btn{flex:1 1 100%;justify-content:center}
+    .foot{flex-direction:column;align-items:flex-start}
+  }
+  @media (max-width:400px){
+    .also-grid{grid-template-columns:1fr}
+    .brand-name{font-size:15px}
+    .status{font-size:10.5px}
+  }
 </style>
 </head>
 <body>
-<div class="noise" aria-hidden="true"></div>
-<header class="nav" aria-label="Primary navigation"><a class="mark" href="#top">CO / 26</a><div class="nav-center">Lagos, Nigeria · EVM Engineering</div><a class="nav-link" href="#contact">Make contact</a></header>
-<main>
-<section class="hero" id="top"><img class="hero-image" src="https://t90152638759.p.clickup-attachments.com/t90152638759/4d322c44-e690-4eb1-abda-727e48d69757/generated-image-4dc5c55a-6b54-4638-b2b7-cee115ee3455.png?view=open" alt="A lone figure crossing a luminous arc of stardust in deep space"><div class="hero-shade" aria-hidden="true"></div><div class="hero-copy"><div><p class="eyebrow">Smart contract developer</p><h1>Building trust<br><span>in the void.</span></h1><p class="hero-lead">I’m Chinonso Onuorah. I engineer smart contracts and onchain systems for EVM networks, grounded in Solidity and shaped by a backend developer’s eye for dependable infrastructure.</p></div><aside class="hero-aside" aria-label="Developer profile"><div class="coordinate"><span>Primary</span><span>Solidity</span></div><div class="coordinate"><span>Runtime</span><span>EVM</span></div><div class="coordinate"><span>GitHub</span><span>@Emmanuel-webDev</span></div><a class="scroll" href="#profile"><i>↓</i> Enter orbit</a></aside></div></section>
-<section class="section" id="profile"><div class="section-inner"><div class="section-head reveal"><div><span class="index">01 / PROFILE</span></div><div><h2>Protocol thinking. Backend instincts.</h2><p class="intro">I build on EVM chains with <strong>Solidity</strong>, treating every contract as infrastructure that must stay clear under pressure. My previous backend work with <strong>Node.js, MongoDB, and PostgreSQL</strong> gives me a wider systems view, from onchain execution to the services and data layers around it.</p></div></div><div class="capabilities reveal"><div class="capability"><span class="capability-num">001</span><h3>Smart contracts</h3><p>Solidity development for EVM-compatible chains, with careful state design, explicit permissions, and maintainable logic.</p></div><div class="capability"><span class="capability-num">002</span><h3>Onchain systems</h3><p>Contract architecture that considers integrations, transaction flows, edge cases, and immutable deployment.</p></div><div class="capability"><span class="capability-num">003</span><h3>Backend foundations</h3><p>API and data-layer experience across JavaScript, Node.js, MongoDB, and PostgreSQL.</p></div></div></div></section>
-<section class="section manifesto"><div class="orbit-word" aria-hidden="true">EVM</div><div class="section-inner"><div class="manifesto-copy reveal"><span class="index">02 / PRINCIPLE</span><blockquote>Code that moves value should be <em>legible, deliberate,</em> and hard to misunderstand.</blockquote></div></div></section>
-<section class="section"><div class="section-inner stack-layout"><div class="reveal"><span class="index">03 / TOOLKIT</span><h2 style="margin-top:32px">Across the full system.</h2><p class="intro">Onchain first, with enough backend depth to understand what happens before and after a transaction lands.</p></div><div class="stack-list reveal" aria-label="Technical skills"><div class="stack-row"><span>Solidity</span><span>Contracts</span></div><div class="stack-row"><span>EVM chains</span><span>Onchain</span></div><div class="stack-row"><span>JavaScript</span><span>Language</span></div><div class="stack-row"><span>Node.js</span><span>Runtime</span></div><div class="stack-row"><span>MongoDB</span><span>Database</span></div><div class="stack-row"><span>PostgreSQL</span><span>Database</span></div><div class="stack-row"><span>B.Sc. Computer Science</span><span>In progress</span></div></div></div></section>
-<section class="section" id="github"><div class="section-inner github-layout"><div class="reveal"><span class="index">04 / OPEN SOURCE</span><h2 style="margin-top:32px">Proof lives in public.</h2><p class="intro">Active across smart contracts and backend systems under <strong>@Emmanuel-webDev</strong>.</p><div class="github-meta"><div class="github-stat"><strong>99</strong><span>Public repositories</span></div><div class="github-stat"><strong>47</strong><span>Followers</span></div></div><a class="profile-link" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noreferrer">View GitHub profile <span>↗</span></a></div><div class="repo-list reveal"><a class="repo" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noreferrer"><div><h3>ARC_Swap</h3><p>Recent EVM contribution focused on decentralized exchange infrastructure.</p></div><span class="repo-tag">Solidity</span></a><a class="repo" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noreferrer"><div><h3>paymentSplitter</h3><p>Smart contract work around deterministic payment distribution.</p></div><span class="repo-tag">EVM</span></a><a class="repo" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noreferrer"><div><h3>PlumeNameService</h3><p>Onchain naming contribution built for the Plume ecosystem.</p></div><span class="repo-tag">Onchain</span></a><a class="repo" href="https://github.com/Emmanuel-webDev/medium-clone" target="_blank" rel="noreferrer"><div><h3>medium-clone</h3><p>Publishing backend with JWT authentication, social features, Node.js, and MongoDB.</p></div><span class="repo-tag">Node.js</span></a></div></div></section>
-<section class="contact" id="contact"><div class="section-inner reveal"><span class="index">05 / TRANSMISSION</span><h2 style="margin-top:32px">Have a system worth shipping?</h2><p class="intro">I’m open to smart contract work, protocol collaborations, and ambitious EVM projects.</p><div class="contact-actions"><a class="button" href="mailto:ceothedev18@gmail.com">Start a conversation</a><a class="button secondary" href="https://github.com/Emmanuel-webDev" target="_blank" rel="noreferrer">GitHub profile</a><button class="button secondary" type="button" id="copyEmail">Copy email</button></div><p class="status" id="copyStatus" role="status" aria-live="polite"></p></div></section>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Chinonso Onuorah — back to top">
+      <span class="brand-mark" aria-hidden="true">CO</span>
+      <span>
+        <span class="brand-name">Chinonso Onuorah</span><br />
+        <span class="brand-role">Developer · Agentic Development</span>
+      </span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-accent btn-nav" href="https://x.com/Ceo_TheWebDev" target="_blank" rel="noopener">DM on X <span class="arr" aria-hidden="true">↗</span></a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="wrap hero">
+    <span class="status"><span class="dot" aria-hidden="true"></span> Open to contract work</span>
+    <h1>
+      Chinonso
+      <span class="thin">Onuorah</span>
+      Developer<span class="accent">.</span>
+    </h1>
+    <div class="hero-grid">
+      <div>
+        <p class="hero-lede">
+          <strong>Agentic development, shipped end to end.</strong>
+          I build Web3 products, mobile wallet apps and the automation around them —
+          with AI agents in the loop and proof over promises: live demos,
+          mainnet-verified code, and a video walkthrough of everything I hand over.
+        </p>
+        <div class="hero-ctas">
+          <a class="btn btn-accent" href="https://x.com/Ceo_TheWebDev" target="_blank" rel="noopener">Start a project on X <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="#work">See shipped work <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note">Fixed scope before code. Deposit before building. Daily updates while I build.</p>
+      </div>
+
+      <aside class="spec" aria-label="Profile summary">
+        <div class="spec-head">
+          <span class="label"><span class="tick">//</span> Profile</span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <dl>
+          <div class="row"><dt>Focus</dt><dd>Web3 products, mobile wallet apps, workflow automation</dd></div>
+          <div class="row"><dt>Degree</dt><dd>B.Sc. Computer Science <span>— Second Class Upper (2:1)</span></dd></div>
+          <div class="row"><dt>Core stack</dt><dd>React Native / Expo, Solana, Solidity &amp; EVM, Node, PostgreSQL</dd></div>
+          <div class="row"><dt>GitHub</dt><dd><a href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">github.com/Emmanuel-webDev</a></dd></div>
+          <div class="row"><dt>X</dt><dd><a href="https://x.com/Ceo_TheWebDev" target="_blank" rel="noopener">@Ceo_TheWebDev</a></dd></div>
+          <div class="row"><dt>Status</dt><dd><span style="color:var(--accent)">●</span> Open to contract work</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>MVP Sprints</span><span>Solana Mobile</span><span>Smart Contracts</span><span>Wallet Apps</span><span>Agentic Development</span><span>Workflow Automation</span><span>Payment Flows</span><span>Fast Web Builds</span>
+    </div>
+  </div>
+
+  <!-- WORK -->
+  <section id="work" class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label"><span class="tick">01</span> — Selected work</p>
+        <h2>Shipped, not<br />slideware.</h2>
+      </div>
+      <p class="sec-sub">Three products built and proven in the open — a live payment flow, a mainnet-verified Android app, and a circuit-breaker for traders. Click through and check the receipts yourself.</p>
+    </div>
+
+    <div class="projects">
+
+      <!-- ClipLock -->
+      <article class="project reveal">
+        <div class="project-visual">
+          <span class="fig">Fig. 01 — Payment flow</span>
+          <div class="flow" aria-hidden="true">
+            <div class="flow-step"><span class="n">1</span><span><b>Brand locks payment</b><small>Funds held in a Nervos Fiber hold invoice</small></span></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-step"><span class="n">2</span><span><b>Creator delivers</b><small>Raw clip encrypted in the browser</small></span></div>
+            <div class="flow-arrow"></div>
+            <div class="flow-step key"><span class="n">3</span><span><b>Settle = paid + unlocked</b><small>Settling pays the creator and reveals the decryption key</small></span></div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="p-index">/01</span>
+            <span class="p-tag live">Live</span>
+            <span class="p-tag">Nervos Fiber</span>
+            <span class="p-tag">Payments</span>
+          </div>
+          <h3>ClipLock</h3>
+          <p class="p-one">Pay-for-delivery for UGC creators — neither side has to trust the other.</p>
+          <p class="p-desc">A brand locks payment in a Nervos Fiber hold invoice. The creator's raw clip stays encrypted until settlement — and settling is what pays the creator and reveals the decryption key. No chasing invoices, no handing over work unpaid.</p>
+          <ul class="proof">
+            <li><span><strong>Proven end to end:</strong> a full two-profile deal settled 10&nbsp;CKB, creator paid.</span></li>
+            <li><span><strong>Cancel path verified:</strong> 5&nbsp;CKB refunded cleanly when a deal was called off.</span></li>
+            <li><span><strong>Live in production</strong> and open source — read the code, run the deal yourself.</span></li>
+          </ul>
+          <div class="stack"><span>Nervos Fiber</span><span>Hold invoices</span><span>In-browser encryption</span><span>Web app</span></div>
+          <div class="p-links">
+            <a class="btn btn-accent" href="https://cliplock.onrender.com" target="_blank" rel="noopener">Open live app <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/Emmanuel-webDev/ClipLock" target="_blank" rel="noopener">View code <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- DropSieve -->
+      <article class="project flip reveal">
+        <div class="project-visual">
+          <span class="fig">Fig. 02 — App schematic</span>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="notch"></div>
+              <div class="app">DropSieve</div>
+              <div class="app-sub">Wallet watch · Solana</div>
+              <div class="alert">
+                <div class="a-top"><span class="a-title">Valuable airdrop landed</span><span class="a-badge">LIQUID</span></div>
+                <p>Filtered from the noise — this one is actually worth claiming.</p>
+              </div>
+              <div class="phone-row"><span>Background watch</span><span class="ok">ACTIVE</span></div>
+              <div class="phone-row"><span>Dead token accounts</span><b>Ready to close</b></div>
+              <div class="phone-row"><span>Sweep to SOL</span><b>One tap</b></div>
+              <div class="phone-cta">Sweep to SOL</div>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="p-index">/02</span>
+            <span class="p-tag">Android</span>
+            <span class="p-tag">Solana Seeker</span>
+            <span class="p-tag">Mainnet-verified</span>
+          </div>
+          <h3>DropSieve</h3>
+          <p class="p-one">Airdrop alerts that only fire when the drop is actually worth money.</p>
+          <p class="p-desc">A native Android app for the Solana Seeker that watches your wallet in the background and stays silent through the spam — alerting you only when a liquid, valuable airdrop lands. Then it helps you clean up: sweep value to SOL and close dead token accounts.</p>
+          <ul class="proof">
+            <li><span><strong>Verified on mainnet</strong> — real wallets, real tokens, not a testnet demo.</span></li>
+            <li><span><strong>Background wallet watch</strong> with alerts filtered down to liquid, valuable drops only.</span></li>
+            <li><span><strong>Sweep to SOL</strong> and close dead token accounts to reclaim what's sitting idle.</span></li>
+          </ul>
+          <div class="stack"><span>Native Android</span><span>Solana</span><span>Seeker</span><span>Background alerts</span></div>
+          <div class="p-links">
+            <a class="btn btn-accent" href="https://youtu.be/41KC7Ad3FsI" target="_blank" rel="noopener">Watch the demo <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost" href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- TiltLock -->
+      <article class="project reveal">
+        <div class="project-visual">
+          <span class="fig">Fig. 03 — Circuit breaker</span>
+          <div class="breaker" aria-hidden="true">
+            <div class="b-head">
+              <span class="b-title">Daily loss limit</span>
+              <span class="b-state">LIMIT HIT</span>
+            </div>
+            <p class="b-sub">Set while calm. Enforced when it matters.</p>
+            <div class="meter">
+              <div class="meter-labels"><span>Session P&amp;L</span><span>Limit reached</span></div>
+              <div class="meter-track"><div class="meter-fill"></div></div>
+            </div>
+            <div class="b-rows">
+              <div class="b-row"><span>Guarded trading apps</span><span class="lock">■ BLOCKED</span></div>
+              <div class="b-row"><span>Everything else</span><span class="open">● OPEN</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="project-body">
+          <div class="project-top">
+            <span class="p-index">/03</span>
+            <span class="p-tag">Android</span>
+            <span class="p-tag">Solana Seeker</span>
+            <span class="p-tag">Trading safety</span>
+          </div>
+          <h3>TiltLock</h3>
+          <p class="p-one">A circuit-breaker for traders: your calm self sets the limit, your tilted self can't override it.</p>
+          <p class="p-desc">A native Android app for the Solana Seeker that blocks your guarded trading apps the moment the limits you set while calm are breached. Discipline enforced by the device, not by willpower at the worst possible moment.</p>
+          <ul class="proof">
+            <li><span><strong>Limits set in advance</strong> — decided with a clear head, before the session starts.</span></li>
+            <li><span><strong>Guarded apps blocked</strong> automatically when a limit is breached.</span></li>
+            <li><span><strong>Built native for Seeker</strong> — the phone traders actually carry.</span></li>
+          </ul>
+          <div class="stack"><span>Native Android</span><span>Solana Seeker</span><span>App guarding</span></div>
+          <div class="p-links">
+            <a class="btn btn-ghost" href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">More on GitHub <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="also reveal">
+      <p class="label"><span class="tick">//</span> Also built</p>
+      <div class="also-grid">
+        <div class="also-item"><div class="idx">A.01</div><div class="name">QoreTrace</div></div>
+        <div class="also-item"><div class="idx">A.02</div><div class="name">LatticeWard</div></div>
+        <div class="also-item"><div class="idx">A.03</div><div class="name">Alibi-</div></div>
+        <div class="also-item"><div class="idx">A.04</div><div class="name">ClipCraft</div></div>
+      </div>
+      <p class="also-note">Smart contracts, dApps and developer tools — ask me about any of them on X and I'll walk you through what they do.</p>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label"><span class="tick">02</span> — Services</p>
+        <h2>What you can<br />hire me to build.</h2>
+      </div>
+      <p class="sec-sub">Packaged offers with a fixed scope agreed before any code is written. Tell me the outcome you need — I'll tell you exactly what ships and when.</p>
+    </div>
+
+    <div class="services">
+      <article class="service wide reveal">
+        <div class="s-top"><span class="s-num">S.01</span><span class="s-time">~2 weeks</span></div>
+        <h3>MVP Sprint</h3>
+        <p>Your idea, live and demoable. Wallet connect, one core flow done properly, deployed — with a demo video you can send to users and investors.</p>
+        <ul>
+          <li>Wallet connect wired up</li>
+          <li>One core flow, end to end</li>
+          <li>Deployed + demo video at handover</li>
+        </ul>
+      </article>
+
+      <article class="service wide reveal">
+        <div class="s-top"><span class="s-num">S.02</span><span class="s-time">3–4 weeks</span></div>
+        <h3>Mobile Wallet App</h3>
+        <p>A native-feeling wallet app your users can actually install — built on Expo / React Native with Mobile Wallet Adapter.</p>
+        <ul>
+          <li>Expo / React Native build</li>
+          <li>Mobile Wallet Adapter integration</li>
+          <li>Seeker-ready Android delivery</li>
+        </ul>
+      </article>
+
+      <article class="service reveal">
+        <div class="s-top"><span class="s-num">S.03</span><span class="s-time">Ongoing</span></div>
+        <h3>Part-Time Product Dev</h3>
+        <p>Features, integrations and fixes on your existing product, a few days a week.</p>
+        <ul>
+          <li>Jupiter / CoinGecko / API integrations</li>
+          <li>Feature work + bug fixes</li>
+        </ul>
+      </article>
+
+      <article class="service reveal">
+        <div class="s-top"><span class="s-num">S.04</span><span class="s-time">Fixed scope</span></div>
+        <h3>Workflow Automation</h3>
+        <p>The repetitive work between your tools, handled automatically.</p>
+        <ul>
+          <li>CRM, email &amp; spreadsheets connected</li>
+          <li>WhatsApp / Slack flows</li>
+        </ul>
+      </article>
+
+      <article class="service reveal">
+        <div class="s-top"><span class="s-num">S.05</span><span class="s-time">Fast turnaround</span></div>
+        <h3>Fast Web Builds</h3>
+        <p>For local and niche businesses that need a site that converts, not a brochure.</p>
+        <ul>
+          <li>Conversion sites &amp; booking</li>
+          <li>Dashboards that show what matters</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROCESS + STACK -->
+  <section id="process" class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <p class="label"><span class="tick">03</span> — How I work</p>
+        <h2>No surprises.<br />Just shipping.</h2>
+      </div>
+      <p class="sec-sub">The same rules on every engagement, so you always know what's being built, what it costs, and where it stands.</p>
+    </div>
+
+    <div class="two-col">
+      <ol class="steps reveal">
+        <li>
+          <span class="num">1</span>
+          <span><b>Fixed scope before code</b>
+          <p>We agree exactly what ships — screens, flows, integrations — before I write a line. No scope creep, no moving target.</p></span>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <span><b>Deposit before building</b>
+          <p>A deposit locks your slot and starts the clock. It keeps both sides serious from day one.</p></span>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <span><b>You own your infrastructure</b>
+          <p>API keys and hosting live in your accounts, paid by you — so nothing is held hostage when we finish.</p></span>
+        </li>
+        <li>
+          <span class="num">4</span>
+          <span><b>Daily updates</b>
+          <p>A short update every day: what shipped, what's next, anything blocking. You never have to chase me for status.</p></span>
+        </li>
+        <li>
+          <span class="num">5</span>
+          <span><b>Demo video at the end</b>
+          <p>Handover includes a walkthrough video of the finished product — proof it works, ready to share with your team or users.</p></span>
+        </li>
+      </ol>
+
+      <div class="stack-groups reveal" aria-label="Tech stack">
+        <div class="stack-group">
+          <p class="label"><span class="tick">//</span> Mobile</p>
+          <div class="chips"><span>React Native</span><span>Expo</span><span>Mobile Wallet Adapter</span><span>Native Android</span><span>Solana Seeker</span></div>
+        </div>
+        <div class="stack-group">
+          <p class="label"><span class="tick">//</span> Web3</p>
+          <div class="chips"><span>Solana</span><span>Nervos Fiber</span><span>Solidity / EVM</span><span>Smart contracts</span><span>Jupiter</span><span>CoinGecko API</span></div>
+        </div>
+        <div class="stack-group">
+          <p class="label"><span class="tick">//</span> Web &amp; backend</p>
+          <div class="chips"><span>Node.js</span><span>MongoDB</span><span>PostgreSQL</span><span>REST APIs</span><span>Dashboards</span></div>
+        </div>
+        <div class="stack-group">
+          <p class="label"><span class="tick">//</span> Automation</p>
+          <div class="chips"><span>CRM flows</span><span>Email</span><span>Spreadsheets</span><span>WhatsApp</span><span>Slack</span><span>AI agents</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="wrap">
+    <div class="about reveal">
+      <div>
+        <p class="label"><span class="tick">04</span> — About</p>
+        <h2>Building trust,<br />with receipts.</h2>
+        <p>I'm <strong>Chinonso Onuorah</strong>, a full-stack and Web3 developer with a <strong>B.Sc. in Computer Science (Second Class Upper)</strong>. I build smart contracts, dApps, mobile wallet apps and developer tools — and I develop agentically, using AI agents as part of the workflow to move faster without cutting corners.</p>
+        <p>My rule is simple: <strong>proof over promises</strong>. ClipLock runs live with a settled deal behind it. DropSieve is verified on mainnet. Every engagement ends with a demo video. If I say it works, you can check.</p>
+        <p>Right now I'm taking on contract work — MVP sprints, mobile wallet apps, part-time product development and automation for founders and businesses who need something shipped, not discussed.</p>
+      </div>
+      <div class="cred">
+        <div class="cred-card">
+          <p class="label">Degree</p>
+          <div class="big">B.Sc. CS · 2:1</div>
+          <p class="small">Computer Science, Second Class Upper — completed.</p>
+        </div>
+        <div class="cred-card">
+          <p class="label">Proof</p>
+          <div class="big">Live + mainnet</div>
+          <p class="small">A live payment app with a settled deal, and an Android app verified on Solana mainnet.</p>
+        </div>
+        <div class="cred-card">
+          <p class="label">Availability</p>
+          <div class="big">Open now</div>
+          <p class="small">Taking contract work. Fastest way to reach me is a DM on X.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="wrap contact">
+    <div class="contact-box reveal">
+      <p class="label"><span class="tick">05</span> — Contact</p>
+      <h2>Have a product<br />to <span class="accent">ship?</span></h2>
+      <p>Tell me what you're building and what "done" looks like. I'll reply with a fixed scope, a timeline, and the first step.</p>
+      <div class="contact-ctas">
+        <a class="btn btn-accent" href="https://x.com/Ceo_TheWebDev" target="_blank" rel="noopener">DM me on X — @Ceo_TheWebDev <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="https://t.me/CeoTheDev18" target="_blank" rel="noopener">Telegram — @CeoTheDev18 <span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn btn-ghost" href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">GitHub — Emmanuel-webDev <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><span>© <span id="year"></span> Chinonso Onuorah</span><span>Built for the open network</span></footer>
+
+<footer>
+  <div class="wrap foot">
+    <span class="f-left">© <span id="year">2026</span> Chinonso Onuorah · Developer, agentic development</span>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="https://github.com/Emmanuel-webDev/" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://x.com/Ceo_TheWebDev" target="_blank" rel="noopener">X ↗</a>
+      <a href="https://t.me/CeoTheDev18" target="_blank" rel="noopener">Telegram ↗</a>
+      <a href="https://nze21.vercel.app/" target="_blank" rel="noopener">Previous portfolio ↗</a>
+    </nav>
+  </div>
+</footer>
+
 <script>
-const reveal=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');reveal.unobserve(entry.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>reveal.observe(el));document.getElementById('year').textContent=new Date().getFullYear();const button=document.getElementById('copyEmail'),status=document.getElementById('copyStatus');button.addEventListener('click',async()=>{button.disabled=true;button.textContent='Copying';try{await navigator.clipboard.writeText('ceothedev18@gmail.com');button.textContent='Copied';status.textContent='Email copied to clipboard.'}catch{button.textContent='Copy failed';status.textContent='Use ceothedev18@gmail.com'}setTimeout(()=>{button.disabled=false;button.textContent='Copy email';status.textContent=''},2200)});
+  // Duplicate marquee content for a seamless loop
+  (function () {
+    var track = document.getElementById('marqueeTrack');
+    if (track) track.innerHTML += track.innerHTML;
+  })();
+
+  // Gentle rise as sections enter the viewport. Content is visible
+  // regardless — this only animates transform, never opacity.
+  (function () {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: '0px 0px -30px 0px' });
+    els.forEach(function (el) {
+      if (el.getBoundingClientRect().top > window.innerHeight) {
+        el.classList.add('rise');
+        io.observe(el);
+      }
+    });
+  })();
+
+  document.getElementById('year').textContent = new Date().getFullYear();
 </script>
-</body></html>
+</body>
+</html>
